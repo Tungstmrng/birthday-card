@@ -1,0 +1,617 @@
+/* =========================================
+   SCENE 5: OCEAN ATMOSPHERE
+========================================= */
+
+/* Main atmosphere container */
+
+.ocean-atmosphere {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  box-sizing: border-box;
+}
+
+/* Keep the atmosphere inside the birthday scene */
+.birthday-scene {
+  position: fixed;
+  inset: 0;
+
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  isolation: isolate;
+}
+
+/* Keep all birthday content above decorations */
+.birthday-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* =========================================
+   1. WATER REFLECTIONS
+========================================= */
+
+.ocean-atmosphere::before {
+  content: "";
+
+  position: absolute;
+  inset: -20%;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(255, 255, 255, 0.48),
+      transparent 28%
+    ),
+    radial-gradient(
+      ellipse at 80% 35%,
+      rgba(255, 255, 255, 0.35),
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 50% 80%,
+      rgba(74, 144, 194, 0.15),
+      transparent 35%
+    );
+
+  filter: blur(25px);
+
+  animation: waterReflection 12s ease-in-out infinite alternate;
+}
+
+@keyframes waterReflection {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(2%, 2%, 0) scale(1.05);
+  }
+
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.02);
+  }
+}
+
+/* Additional soft light streaks */
+
+.water-shimmer {
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  filter: blur(45px);
+
+  animation: shimmerFloat 9s ease-in-out infinite alternate;
+}
+
+.shimmer-one {
+  top: 15%;
+  left: 5%;
+}
+
+.shimmer-two {
+  top: 55%;
+  right: 8%;
+
+  animation-delay: 3s;
+}
+
+@keyframes shimmerFloat {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.35;
+  }
+
+  to {
+    transform: translate(35px, 25px);
+    opacity: 0.8;
+  }
+}
+
+/* =========================================
+   2. FLOATING BUBBLES
+========================================= */
+
+.ocean-bubble {
+  position: absolute;
+
+  bottom: -100px;
+
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+
+  left: var(--bubble-left);
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.65);
+
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 255, 255, 0.65),
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(169, 214, 245, 0.08)
+  );
+
+  box-shadow:
+    inset -3px -4px 8px rgba(74, 144, 194, 0.08),
+    0 0 12px rgba(255, 255, 255, 0.15);
+
+  opacity: 0;
+
+  animation: bubbleRise var(--bubble-duration) linear infinite;
+
+  animation-delay: var(--bubble-delay);
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translate3d(25px, -50vh, 0) scale(1);
+  }
+
+  85% {
+    opacity: 0.45;
+  }
+
+  100% {
+    transform: translate3d(-18px, -115vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   3. OCEAN WAVES
+========================================= */
+
+/* =========================================
+   ORGANIC OCEAN WAVES
+========================================= */
+
+.ocean-waves {
+  position: absolute;
+  left: -10%;
+
+  --wave-height: 150px;
+
+  top: calc(100% - var(--wave-height));
+  bottom: auto;
+
+  width: 120%;
+  height: var(--wave-height);
+
+  overflow: hidden;
+
+  opacity: 0;
+}
+
+.ocean-waves.wave-active {
+  opacity: 1;
+  animation: waveRiseToTop 6s ease-in-out forwards;
+}
+
+@keyframes waveRiseToTop {
+  from {
+    top: calc(100% - var(--wave-height));
+  }
+
+  to {
+    top: 0;
+  }
+}
+
+.ocean-wave {
+  position: absolute;
+
+  left: -50%;
+  bottom: 0;
+
+  width: 200%;
+  height: 100%;
+
+  will-change: transform;
+}
+
+.ocean-wave.wave-back {
+  opacity: 0.24;
+}
+
+.ocean-wave.wave-middle {
+  opacity: 0.32;
+}
+
+.ocean-wave.wave-front {
+  opacity: 0.38;
+}
+
+@keyframes oceanFlow {
+  0% {
+    transform: translate3d(-2%, 5px, 0);
+  }
+
+  50% {
+    transform: translate3d(1%, -5px, 0);
+  }
+
+  100% {
+    transform: translate3d(3%, 3px, 0);
+  }
+}
+
+/* =========================================
+   4. WATER SPARKLES
+========================================= */
+
+.water-sparkle {
+  position: absolute;
+
+  left: var(--sparkle-left);
+  top: var(--sparkle-top);
+
+  width: var(--sparkle-size);
+  height: var(--sparkle-size);
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.9),
+    0 0 12px rgba(255, 255, 255, 0.7);
+
+  opacity: 0;
+
+  animation: sparkleGlow var(--sparkle-duration) ease-in-out infinite;
+
+  animation-delay: var(--sparkle-delay);
+}
+
+@keyframes sparkleGlow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.3);
+  }
+}
+
+/* =========================================
+   MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 760px) {
+  .ocean-waves {
+    --wave-height: 130px;
+  }
+
+  .water-shimmer {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ocean-bubble {
+    animation-duration: calc(var(--bubble-duration) * 1.25);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .water-shimmer,
+  .ocean-bubble,
+  .ocean-wave,
+  .water-sparkle,
+  .ocean-atmosphere::before {
+    animation: none !important;
+  }
+
+  .ocean-bubble {
+    display: none;
+  }
+
+  .water-sparkle {
+    opacity: 0.3;
+  }
+}
+
+/* =========================================
+   OCEAN DECORATIONS
+========================================= */
+
+.ocean-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+/* =========================================
+   FLOATING BUBBLES
+========================================= */
+
+.bubble {
+  position: absolute;
+  bottom: -60px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.75),
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(120, 185, 223, 0.08)
+  );
+  box-shadow:
+    inset 2px 2px 5px rgba(255, 255, 255, 0.5),
+    0 0 12px rgba(255, 255, 255, 0.2);
+
+  animation: bubbleFloat linear infinite;
+}
+
+.bubble-1 {
+  left: 8%;
+  width: 18px;
+  height: 18px;
+  animation-duration: 13s;
+  animation-delay: 0s;
+}
+
+.bubble-2 {
+  left: 24%;
+  width: 10px;
+  height: 10px;
+  animation-duration: 17s;
+  animation-delay: 3s;
+}
+
+.bubble-3 {
+  left: 48%;
+  width: 24px;
+  height: 24px;
+  animation-duration: 15s;
+  animation-delay: 5s;
+}
+
+.bubble-4 {
+  left: 68%;
+  width: 13px;
+  height: 13px;
+  animation-duration: 19s;
+  animation-delay: 1s;
+}
+
+.bubble-5 {
+  left: 83%;
+  width: 20px;
+  height: 20px;
+  animation-duration: 14s;
+  animation-delay: 6s;
+}
+
+.bubble-6 {
+  left: 94%;
+  width: 9px;
+  height: 9px;
+  animation-duration: 16s;
+  animation-delay: 2s;
+}
+
+@keyframes bubbleFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translate3d(18px, -50vh, 0) scale(1);
+  }
+
+  90% {
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translate3d(-12px, -110vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   SOFT SPARKLES
+========================================= */
+
+.sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.9),
+    0 0 15px rgba(255, 255, 255, 0.7);
+  opacity: 0;
+  animation: sparkleGlow ease-in-out infinite;
+}
+
+.sparkle-1 {
+  top: 15%;
+  left: 12%;
+  font-size: 19px;
+  animation-duration: 3.5s;
+}
+
+.sparkle-2 {
+  top: 30%;
+  left: 88%;
+  font-size: 25px;
+  animation-duration: 4s;
+  animation-delay: 1s;
+}
+
+.sparkle-3 {
+  top: 65%;
+  left: 7%;
+  font-size: 15px;
+  animation-duration: 3s;
+  animation-delay: 0.5s;
+}
+
+.sparkle-4 {
+  top: 78%;
+  left: 90%;
+  font-size: 21px;
+  animation-duration: 4.5s;
+  animation-delay: 1.5s;
+}
+
+.sparkle-5 {
+  top: 48%;
+  left: 53%;
+  font-size: 13px;
+  animation-duration: 3.8s;
+  animation-delay: 2s;
+}
+
+.sparkle-6 {
+  top: 12%;
+  left: 65%;
+  font-size: 16px;
+  animation-duration: 4.2s;
+  animation-delay: 0.8s;
+}
+
+@keyframes sparkleGlow {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15) rotate(45deg);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .sparkle {
+    animation: none;
+    opacity: 0.35;
+  }
+}
+.ocean-decorations {
+  z-index: 1;
+}
+
+.birthday-content {
+  position: relative;
+  z-index: 2;
+}
+
+.ocean-atmosphere,
+.ocean-decorations {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.ocean-atmosphere {
+  z-index: 0;
+}
+
+.ocean-decorations {
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* =========================================
+   SCROLLABLE BIRTHDAY PAGE WRAPPER
+========================================= */
+
+.birthday-page-content {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ocean atmosphere follows the full content height */
+.ocean-atmosphere,
+.ocean-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  min-width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.ocean-atmosphere {
+  z-index: 0;
+}
+
+.ocean-decorations {
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Birthday content stays above decorations */
+.birthday-content {
+  position: relative;
+  z-index: 2;
+
+  flex: 1 0 auto;
+}

@@ -1,0 +1,353 @@
+/* =========================================
+   ENVELOPE CONTAINER
+========================================= */
+
+.envelope-container {
+  width: 360px;
+  height: 240px;
+
+  position: relative;
+
+  perspective: 1200px;
+
+  isolation: isolate;
+
+  animation: envelopeFloat 5s ease-in-out infinite;
+}
+
+.envelope {
+  width: 100%;
+  height: 100%;
+
+  position: relative;
+
+  transform-style: preserve-3d;
+}
+
+/* =========================================
+   LAYER 1: ENVELOPE BACK
+========================================= */
+
+.envelope-back {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(145deg, #d9effb, #9bcbe8 55%, #75b2d9);
+
+  border-radius: 8px;
+
+  box-shadow:
+    0 20px 40px rgba(23, 74, 112, 0.22),
+    inset 0 2px 5px rgba(255, 255, 255, 0.75);
+
+  z-index: 0;
+}
+
+/* =========================================
+   LAYER 2: RECTANGULAR LETTER
+========================================= */
+
+.letter-preview {
+  position: absolute;
+
+  width: 84%;
+  height: 205px;
+
+  left: 8%;
+  bottom: 12px;
+
+  background: linear-gradient(145deg, #ffffff, #f5fbff);
+
+  border-radius: 5px;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding-top: 42px;
+
+  color: var(--deep-ocean);
+
+  box-shadow: 0 4px 15px rgba(23, 74, 112, 0.12);
+
+  /* Keep the letter completely inside */
+  transform: translateY(0);
+
+  transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+  z-index: 2;
+
+  will-change: transform;
+}
+
+.letter-content {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.letter-heading {
+  font-family: "Caveat", cursive;
+
+  font-size: 27px;
+  font-weight: 500;
+
+  white-space: nowrap;
+
+  color: #315f7e;
+}
+
+.letter-heart {
+  font-size: 27px;
+
+  color: #d98da6;
+}
+
+/* =========================================
+   LAYER 3: ENVELOPE OPENING FLAP
+========================================= */
+
+.envelope-flap {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 55%;
+
+  background: linear-gradient(145deg, #83bfe2, #4a90c2);
+
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+
+  transform-origin: top center;
+
+  transform: rotateX(0deg);
+
+  transition: transform 1.15s cubic-bezier(0.65, 0, 0.35, 1);
+
+  backface-visibility: visible;
+
+  z-index: 5;
+
+  will-change: transform;
+}
+
+/* =========================================
+   LAYER 4: FRONT ENVELOPE POCKET
+========================================= */
+
+.envelope-front {
+  position: absolute;
+
+  inset: 0;
+
+  background: linear-gradient(145deg, #b9ddf2, #80b9dd 65%, #6ba8d2);
+
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+
+  z-index: 4;
+
+  filter: drop-shadow(0 -2px 3px rgba(255, 255, 255, 0.25));
+}
+
+/* =========================================
+   LAYER 5: HEART SEAL
+========================================= */
+
+.heart-seal {
+  position: absolute;
+
+  width: 60px;
+  height: 60px;
+
+  top: 52%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid rgba(255, 255, 255, 0.95);
+
+  border-radius: 50%;
+
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f8e5ed 65%, #eab6ca);
+
+  color: #d77f9f;
+
+  font-size: 27px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 15px rgba(23, 74, 112, 0.22),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9);
+
+  z-index: 6;
+
+  transition: box-shadow 0.3s ease;
+}
+
+.heart-seal:hover {
+  box-shadow:
+    0 9px 20px rgba(23, 74, 112, 0.28),
+    inset 0 2px 6px #ffffff;
+}
+
+.heart-seal:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+.heart-seal span {
+  animation: heartPulse 2s ease-in-out infinite;
+}
+
+/* =========================================
+   HEART PRESS ANIMATION
+========================================= */
+
+.heart-seal.is-pressed {
+  animation: sealPress 0.45s ease forwards;
+
+  pointer-events: none;
+}
+
+.heart-seal.is-pressed span {
+  animation: none;
+}
+
+@keyframes sealPress {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  35% {
+    transform: translate(-50%, -50%) scale(1.22);
+  }
+
+  65% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+/* =========================================
+   DECORATIVE FLOWER
+========================================= */
+
+.flower-decoration {
+  position: absolute;
+
+  top: -35px;
+  right: -25px;
+
+  color: #ffffff;
+
+  font-size: 38px;
+
+  opacity: 0.9;
+
+  transform: rotate(15deg);
+
+  filter: drop-shadow(0 3px 5px rgba(23, 74, 112, 0.15));
+
+  pointer-events: none;
+}
+
+/* =========================================
+   ENVELOPE OPENING STATES
+========================================= */
+
+/* Stop floating when opening */
+
+.envelope.is-opening {
+  animation: none;
+}
+
+/* Flap rotates backward */
+
+.envelope.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+}
+
+/* Flap moves behind the letter after rotation */
+
+.envelope.is-opening .envelope-flap.flap-behind {
+  z-index: 1;
+}
+
+/* Letter remains inside until instructed to emerge */
+
+.envelope.is-opening .letter-preview {
+  transform: translateY(0);
+}
+
+/* Letter slides out */
+
+.envelope.is-opening .letter-preview.letter-emerging {
+  transform: translateY(-90px);
+}
+
+/* Front pocket stays in front of the letter */
+
+.envelope.is-opening .envelope-front {
+  z-index: 4;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+  .envelope-container {
+    width: min(320px, 84vw);
+    height: min(213px, 56vw);
+  }
+
+  .letter-preview {
+    height: 85%;
+    padding-top: 32px;
+  }
+
+  .letter-heading {
+    font-size: 24px;
+  }
+
+  .heart-seal {
+    width: 54px;
+    height: 54px;
+    font-size: 24px;
+  }
+
+  .flower-decoration {
+    font-size: 32px;
+    right: -18px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .envelope-container {
+    animation: none;
+  }
+
+  .heart-seal span {
+    animation: none;
+  }
+}

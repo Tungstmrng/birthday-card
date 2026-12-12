@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>A Little Surprise For You</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Quicksand:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/envelope.css" />
+    <link rel="stylesheet" href="css/waves.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/birthday.css" />
+    <link rel="stylesheet" href="css/letter.css" />
+    <link rel="stylesheet" href="css/ocean-atmosphere.css" />
+  </head>
+
+  <body>
+    <main id="welcome-scene" class="welcome-scene">
+      <div class="welcome-content">
+        <p class="welcome-message">i have something for you.</p>
+
+        <div class="envelope-container">
+          <div class="envelope" id="envelope">
+            <!-- Layer 1: Envelope back -->
+            <div class="envelope-back"></div>
+
+            <!-- Layer 2: Letter -->
+            <div class="letter-preview" id="letter-preview">
+              <div class="letter-content">
+                <span class="letter-heading"> For someone special </span>
+
+                <span class="letter-heart">♡</span>
+              </div>
+            </div>
+
+            <!-- Layer 3: Envelope opening flap -->
+            <div class="envelope-flap"></div>
+
+            <!-- Layer 4: Front envelope pocket -->
+            <div class="envelope-front"></div>
+
+            <!-- Layer 5: Heart seal -->
+            <button
+              class="heart-seal"
+              id="heart-seal"
+              type="button"
+              aria-label="Open your birthday letter"
+            >
+              <span>♥</span>
+            </button>
+          </div>
+
+          <!-- Decorative flower -->
+          <div class="flower-decoration" aria-hidden="true">✿</div>
+        </div>
+
+        <p class="instruction" id="instruction">tap the heart to open</p>
+
+        <p class="opening-message" id="opening-message">
+          opening something special...
+        </p>
+      </div>
+    </main>
+
+    <!-- =================================
+     SCENE 3: BIRTHDAY CELEBRATION
+================================= -->
+
+    <section id="birthday-scene" class="birthday-scene">
+      <!-- =================================
+     SCENE 5: OCEAN ATMOSPHERE
+================================= -->
+      <div class="birthday-page-content">
+        <div class="ocean-atmosphere">
+          <!-- Soft water reflections -->
+          <div class="water-shimmer shimmer-one"></div>
+          <div class="water-shimmer shimmer-two"></div>
+
+          <!-- Floating bubbles -->
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 18px;
+              --bubble-left: 8%;
+              --bubble-duration: 16s;
+              --bubble-delay: 0s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 28px;
+              --bubble-left: 23%;
+              --bubble-duration: 21s;
+              --bubble-delay: 4s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 12px;
+              --bubble-left: 38%;
+              --bubble-duration: 18s;
+              --bubble-delay: 2s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 22px;
+              --bubble-left: 58%;
+              --bubble-duration: 23s;
+              --bubble-delay: 7s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 15px;
+              --bubble-left: 75%;
+              --bubble-duration: 17s;
+              --bubble-delay: 3s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 32px;
+              --bubble-left: 91%;
+              --bubble-duration: 24s;
+              --bubble-delay: 9s;
+            "
+          ></div>
+
+          <div
+            class="ocean-bubble"
+            style="
+              --bubble-size: 10px;
+              --bubble-left: 48%;
+              --bubble-duration: 20s;
+              --bubble-delay: 11s;
+            "
+          ></div>
+
+          <!-- Water sparkles -->
+          <div
+            class="water-sparkle"
+            style="
+              --sparkle-left: 15%;
+              --sparkle-top: 25%;
+              --sparkle-size: 4px;
+              --sparkle-duration: 4s;
+              --sparkle-delay: 0s;
+            "
+          ></div>
+
+          <div
+            class="water-sparkle"
+            style="
+              --sparkle-left: 32%;
+              --sparkle-top: 60%;
+              --sparkle-size: 3px;
+              --sparkle-duration: 5s;
+              --sparkle-delay: 1s;
+            "
+          ></div>
+
+          <div
+            class="water-sparkle"
+            style="
+              --sparkle-left: 68%;
+              --sparkle-top: 20%;
+              --sparkle-size: 5px;
+              --sparkle-duration: 6s;
+              --sparkle-delay: 2s;
+            "
+          ></div>
+
+          <div
+            class="water-sparkle"
+            style="
+              --sparkle-left: 85%;
+              --sparkle-top: 55%;
+              --sparkle-size: 4px;
+              --sparkle-duration: 4.5s;
+              --sparkle-delay: 3s;
+            "
+          ></div>
+
+          <!-- Ocean waves -->
+          <div class="ocean-waves">
+            <!-- Back wave -->
+            <svg
+              class="ocean-wave wave-back"
+              viewBox="0 0 1440 200"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 110
+       C120 75 200 145 330 105
+       C450 65 540 135 660 100
+       C780 65 900 145 1020 105
+       C1140 65 1300 135 1440 100
+       V200 H0 Z"
+                fill="#A9D6F5"
+              />
+            </svg>
+
+            <!-- Middle wave -->
+            <svg
+              class="ocean-wave wave-middle"
+              viewBox="0 0 1440 200"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 125
+       C150 85 230 160 370 120
+       C500 80 600 155 740 115
+       C900 75 1000 165 1150 120
+       C1280 85 1360 145 1440 115
+       V200 H0 Z"
+                fill="#4A90C2"
+              />
+            </svg>
+
+            <!-- Front wave -->
+            <svg
+              class="ocean-wave wave-front"
+              viewBox="0 0 1440 200"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M0 145
+       C120 110 240 175 380 140
+       C520 105 620 180 760 145
+       C900 110 1010 175 1150 140
+       C1280 110 1370 165 1440 140
+       V200 H0 Z"
+                fill="#174A70"
+              />
+            </svg>
+          </div>
+        </div>
+
+        <div class="ocean-decorations">
+          <!-- Floating bubbles -->
+          <div class="bubble bubble-1"></div>
+          <div class="bubble bubble-2"></div>
+          <div class="bubble bubble-3"></div>
+          <div class="bubble bubble-4"></div>
+          <div class="bubble bubble-5"></div>
+          <div class="bubble bubble-6"></div>
+
+          <!-- Sparkles -->
+          <div class="sparkle sparkle-1">✦</div>
+          <div class="sparkle sparkle-2">✧</div>
+          <div class="sparkle sparkle-3">✦</div>
+          <div class="sparkle sparkle-4">✧</div>
+          <div class="sparkle sparkle-5">✦</div>
+          <div class="sparkle sparkle-6">✧</div>
+        </div>
+
+        <div class="birthday-content">
+          <!-- TOP LEFT: GIRLFRIEND PHOTO -->
+          <div class="portrait-section">
+            <!-- Keep your existing portrait-frame and decorations here -->
+            <div class="portrait-frame">
+              <img
+                src="assets/images/carel6.png"
+                alt="My beautiful birthday girl"
+                class="girlfriend-photo"
+              />
+            </div>
+            <div class="balloon balloon-one"></div>
+            <div class="balloon balloon-two"></div>
+            <div class="balloon balloon-three"></div>
+          </div>
+
+          <!-- TOP RIGHT: BIRTHDAY HEADING -->
+          <div class="birthday-text">
+            <h1 class="birthday-title">
+              HAPPY
+              <span>BIRTHDAY</span>
+            </h1>
+          </div>
+
+          <!-- BOTTOM: HANDWRITTEN LETTER -->
+          <div class="birthday-note" id="birthday-note">
+            <div class="letter-content">
+              <p class="letter-greeting">Dear you, ♡</p>
+
+              <div class="letter-message">
+                <span id="typed-message"></span
+                ><span class="typing-cursor" id="typing-cursor"></span>
+              </div>
+
+              <div class="letter-closing" id="letter-closing">
+                <p>
+                  Here's to another year of beautiful memories, endless
+                  laughter, and wonderful moments together.
+                </p>
+
+                <p class="letter-signature">With all my love, ♡</p>
+
+                <p class="letter-signature">[Your Name]</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================
+     OCEAN WAVE TRANSITION
+================================= -->
+
+    <div class="wave-transition" id="wave-transition">
+      <!-- Deep ocean -->
+      <svg
+        class="wave-layer wave-deep"
+        viewBox="0 0 1440 1000"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="
+            M0 0 H1440 V830
+            C1400 850 1390 910 1350 900
+            C1310 890 1330 810 1280 825
+            C1230 840 1250 940 1190 925
+            C1140 910 1160 835 1100 850
+            C1030 870 1060 960 990 945
+            C930 930 950 840 880 850
+            C820 860 840 920 780 910
+            C720 900 740 800 680 820
+            C620 840 640 950 570 935
+            C510 920 530 850 470 860
+            C410 870 420 940 360 920
+            C300 900 330 810 260 825
+            C200 840 220 920 160 905
+            C100 890 110 830 60 845
+            L0 830 Z
+        "
+        />
+      </svg>
+
+      <!-- Main ocean -->
+      <svg
+        class="wave-layer wave-main"
+        viewBox="0 0 1440 1000"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="
+            M0 0 H1440 V810
+            C1390 830 1390 900 1340 890
+            C1290 880 1310 800 1250 810
+            C1190 820 1210 920 1150 905
+            C1090 890 1110 815 1040 830
+            C980 845 1000 925 930 915
+            C870 905 890 820 820 830
+            C760 840 780 900 720 885
+            C660 870 680 790 620 805
+            C560 820 580 910 510 900
+            C450 890 470 815 400 825
+            C340 835 360 900 300 890
+            C240 880 260 800 200 815
+            C140 830 160 895 100 880
+            C40 865 50 820 0 810 Z
+        "
+        />
+      </svg>
+
+      <!-- Sky blue -->
+      <svg
+        class="wave-layer wave-light"
+        viewBox="0 0 1440 1000"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="
+            M0 0 H1440 V790
+            C1390 810 1400 880 1350 870
+            C1300 860 1310 790 1260 800
+            C1200 810 1220 890 1160 880
+            C1100 870 1120 790 1050 805
+            C980 820 1000 900 930 890
+            C870 880 890 800 820 810
+            C750 820 770 880 710 870
+            C650 860 670 780 610 795
+            C550 810 570 890 500 880
+            C440 870 460 790 390 800
+            C330 810 350 880 290 870
+            C230 860 250 785 190 795
+            C130 805 150 870 90 855
+            C40 845 40 800 0 790 Z
+        "
+        />
+      </svg>
+
+      <!-- White sea foam -->
+      <svg
+        class="wave-layer wave-foam"
+        viewBox="0 0 1440 1000"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="
+            M0 790
+            C40 800 40 845 90 855
+            C150 870 130 805 190 795
+            C250 785 230 860 290 870
+            C350 880 330 810 390 800
+            C460 790 440 870 500 880
+            C570 890 550 810 610 795
+            C670 780 650 860 710 870
+            C770 880 750 820 820 810
+            C890 800 870 880 930 890
+            C1000 900 980 820 1050 805
+            C1120 790 1100 870 1160 880
+            C1220 890 1200 810 1260 800
+            C1310 790 1300 860 1350 870
+            C1400 880 1390 810 1440 790
+        "
+        />
+      </svg>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/wave-transition.js"></script>
+    <script src="js/envelope.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/letter.js"></script>
+  </body>
+</html>
