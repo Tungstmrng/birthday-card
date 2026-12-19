@@ -188,74 +188,43 @@
 /* =========================================
    ORGANIC OCEAN WAVES
 ========================================= */
+/* =========================================
+   OCEAN WAVES - BOTTOM TO TOP
+========================================= */
 
 .ocean-waves {
-  position: absolute;
-  left: -10%;
+  position: fixed;
+  left: 0;
+  top: 0;
 
   --wave-height: 150px;
 
-  top: calc(100% - var(--wave-height));
-  bottom: auto;
-
-  width: 120%;
+  width: 100%;
   height: var(--wave-height);
 
   overflow: hidden;
 
   opacity: 0;
+  visibility: hidden;
+
+  z-index: 15;
+  pointer-events: none;
 }
 
 .ocean-waves.wave-active {
   opacity: 1;
+  visibility: visible;
+
   animation: waveRiseToTop 6s ease-in-out forwards;
 }
 
 @keyframes waveRiseToTop {
   from {
-    top: calc(100% - var(--wave-height));
+    top: calc(100vh - var(--wave-height));
   }
 
   to {
     top: 0;
-  }
-}
-
-.ocean-wave {
-  position: absolute;
-
-  left: -50%;
-  bottom: 0;
-
-  width: 200%;
-  height: 100%;
-
-  will-change: transform;
-}
-
-.ocean-wave.wave-back {
-  opacity: 0.24;
-}
-
-.ocean-wave.wave-middle {
-  opacity: 0.32;
-}
-
-.ocean-wave.wave-front {
-  opacity: 0.38;
-}
-
-@keyframes oceanFlow {
-  0% {
-    transform: translate3d(-2%, 5px, 0);
-  }
-
-  50% {
-    transform: translate3d(1%, -5px, 0);
-  }
-
-  100% {
-    transform: translate3d(3%, 3px, 0);
   }
 }
 

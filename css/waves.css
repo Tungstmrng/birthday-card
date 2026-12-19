@@ -10,7 +10,8 @@
   align-items: center;
   justify-content: center;
 
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 
   background: linear-gradient(145deg, #eaf7fc, #a9d6f5, #78b9df);
 
@@ -46,6 +47,7 @@
   font-size: 14px;
   letter-spacing: 1px;
 }
+
 .wave-transition {
   position: fixed;
   inset: 0;
@@ -76,7 +78,7 @@
   width: 100%;
   height: 120%;
 
-  transform: translateY(-110%);
+  transform: translateY(110%);
 
   will-change: transform;
 }
@@ -126,17 +128,15 @@
 .wave-transition.active .wave-foam {
   animation: oceanReveal 2.05s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
 }
-
 @keyframes oceanReveal {
   0% {
-    transform: translateY(-110%);
+    transform: translateY(110%);
   }
 
   100% {
-    transform: translateY(0);
+    transform: translateY(-100%);
   }
 }
-
 /* Reveal the birthday scene */
 
 .wave-transition.fade-out {
@@ -158,4 +158,61 @@
   .wave-transition.active .wave-layer {
     animation-duration: 0.5s;
   }
+}
+
+/* =========================================
+   PERMANENT TOP OCEAN WAVE
+========================================= */
+/* =========================================
+   PERMANENT TOP OCEAN WAVE
+========================================= */
+
+.ocean-waves {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 110px;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 15;
+}
+
+.ocean-wave {
+  position: absolute;
+
+  left: -50%;
+  top: -65px;
+  bottom: auto;
+
+  width: 200%;
+  height: 150px;
+
+  will-change: transform;
+}
+
+/* Wave depth */
+.wave-back {
+  z-index: 1;
+}
+
+.wave-middle {
+  z-index: 2;
+}
+
+.wave-front {
+  z-index: 3;
+}
+.ocean-waves {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
+}
+
+.birthday-scene.is-visible ~ .ocean-waves {
+  opacity: 1;
+  visibility: visible;
 }
